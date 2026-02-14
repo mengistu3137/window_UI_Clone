@@ -8,4 +8,40 @@
 @theme {
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+         /* Custom Windows Colors */
+    --color-win-bg: #1c1c1c;
+    --color-win-glass: rgba(28, 28, 28, 0.7);
+    --color-win-border: rgba(255, 255, 255, 0.1);
+
+    --color-win-base: #1c1c1cb3; /* 70% opacity dark grey */
+    --color-win-sidebar: #00000033; /* 20% opacity black */
+    --color-win-accent: #60a5fa; /* Blue accent */
+}
+@utility win-glass {
+    background-color: var(--color-win-glass);
+    backdrop-filter: blur(40px) saturate(150%);
+    border: 1px solid var(--color-win-border);
+}
+
+@utility win-acrylic {
+    background-color: var(--color-win-base);
+    backdrop-filter: blur(40px) saturate(150%);
+    position: relative;
+    /* The "Noise" overlay */
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        opacity: 0.03;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+}
+/* Scrollbar styling */
+::-webkit-scrollbar {
+    width: 4px;
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
 }
